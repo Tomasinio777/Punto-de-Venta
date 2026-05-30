@@ -1,0 +1,148 @@
+/* static/css/style.css */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+}
+
+.header {
+    background-color: #34495e;
+    color: white;
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 1.2em;
+}
+
+.main-menu {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px;
+    gap: 10px;
+}
+
+.menu-button {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: bold;
+    min-height: 100px;
+    text-align: center;
+    position: relative;
+}
+
+.menu-button .icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 10px;
+}
+
+.stars {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
+/* Colores de los botones */
+.color-green { background-color: #5cb85c; }
+.color-orange { background-color: #f0ad4e; }
+.color-yellow-orange { background-color: #ec971f; }
+.color-blue { background-color: #337ab7; }
+.color-gray { background-color: #777; }
+.color-dark-gray { background-color: #5e5e5e; }
+.color-teal { background-color: #16a085; }
+.color-dark-blue { background-color: #2980b9; }
+
+/* Tamaños de los botones */
+.size-large { flex-basis: 100%; }
+.size-medium { flex-basis: calc(50% - 5px); }
+.size-small { flex-basis: calc(33.333% - 7px); }
+
+
+/* Estilos para formularios y tablas */
+.container {
+    padding: 20px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.table th, .table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.table th {
+    background-color: #f2f2f2;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.btn {
+    padding: 10px 15px;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.btn-purple {
+    background-color: #8e44ad; /* Morado */
+    border-color: #7d3c98;
+}
+
+.btn-blue-email {
+    background-color: #3498db; /* Azul para email */
+    border-color: #2980b9;
+}
+
+.btn-whatsapp-green {
+    background-color: #25D366; /* Verde de WhatsApp */
+    border-color: #1DA851;
+}
+
+.btn-primary {
+    background-color: #337ab7;
+}
+
+.btn-secondary {
+    background-color: #777;
+}
+
+.main-title {
+  font-family: 'Poppins', sans-serif; /* Usa la fuente que importamos */
+  font-size: 1.8em; /* Un tamaño de letra más grande */
+  font-weight: 600; /* Grosor de la letra */
+  color: #ffffff; /* Color blanco */
+  letter-spacing: 1.5px; /* Espacio entre letras para un look más "aireado" */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Sombra sutil para que resalte */
+}

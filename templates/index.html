@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block title %}Menú Principal{% endblock %}
+
+{% block header %}
+    <span class="main-title">Tu Super UMAEE</span>
+{% endblock %}
+
+{% block content %}
+<div class="main-menu">
+    <a href="{{ url_for('nueva_venta') }}" class="menu-button size-large color-green">
+        <div class="stars">★★★</div>
+        <img src="{{ url_for('static', filename='icons/venta.png') }}" alt="Venta" class="icon">
+        Nueva Venta
+    </a>
+    <a href="{{ url_for('nuevo_pedido') }}" class="menu-button size-large color-orange">
+        <div class="stars">★★☆</div>
+         <img src="{{ url_for('static', filename='icons/camion.png') }}" alt="Pedido" class="icon">
+        Nuevo Pedido
+    </a>
+    <a href="{{ url_for('productos') }}" class="menu-button size-medium color-yellow-orange">
+        <img src="{{ url_for('static', filename='icons/productos.png') }}" alt="Productos" class="icon">
+        Productos
+    </a>
+    <a href="{{ url_for('informes') }}" class="menu-button size-medium color-blue">
+        <img src="{{ url_for('static', filename='icons/informes.png') }}" alt="Informes" class="icon">
+        Informes
+    </a>
+    <a href="{{ url_for('gastos') }}" class="menu-button size-small color-gray">
+        <img src="{{ url_for('static', filename='icons/gastos.png') }}" alt="Gastos" class="icon">
+        Gastos
+    </a>
+    <a href="{{ url_for('clientes') }}" class="menu-button size-small color-gray">
+        <img src="{{ url_for('static', filename='icons/clientes.png') }}" alt="Clientes" class="icon">
+        Clientes
+    </a>
+    <a href="#" class="menu-button size-small color-gray">
+        <img src="{{ url_for('static', filename='icons/operaciones.png') }}" alt="Operaciones" class="icon">
+        Operaciones
+    </a>
+    <a href="{{ url_for('corte_caja') }}" class="menu-button size-large color-dark-gray" onclick="return confirm('ADVERTENCIA:\n¿Estás seguro de que deseas realizar el corte de caja?\n\nEsta acción es para el final del día.');">
+        <img src="{{ url_for('static', filename='icons/caja.png') }}" alt="Cerrar Caja" class="icon">
+        Cerrar caja
+    </a>
+</div>
+{% endblock %}

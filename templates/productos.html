@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}Menú de Productos{% endblock %}
+
+{% block header %}
+    Gestión de Productos
+{% endblock %}
+
+{% block content %}
+<div class="main-menu">
+    <a href="{{ url_for('agregar_producto') }}" class="menu-button size-large color-green">
+        <img src="{{ url_for('static', filename='icons/add-product.png') }}" alt="Agregar" class="icon">
+        Agregar Producto Nuevo
+    </a>
+    <a href="{{ url_for('gestionar_productos') }}" class="menu-button size-large color-orange">
+         <img src="{{ url_for('static', filename='icons/edit-product.png') }}" alt="Modificar" class="icon">
+        Modificar / Eliminar Producto
+    </a>
+</div>
+
+<div style="margin-top: 20px;">
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">← Volver al Menú Principal</a>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}Historial de Movimientos{% endblock %}
+
+{% block header %}
+    Historial de Movimientos de Producto
+{% endblock %}
+
+{% block content %}
+    <p>Todos los cambios de inventario (ventas, compras, ajustes) se registran aquí.</p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Fecha y Hora</th>
+                <th>Producto</th>
+                <th>Cambio en Cantidad</th>
+                <th>Motivo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for movement in movements %}
+            <tr>
+                <td>{{ movement.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                <td>{{ movement.product.name }}</td>
+                <td>{{ movement.quantity_change }}</td>
+                <td>{{ movement.reason }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No se han registrado movimientos de inventario.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('informes') }}" class="btn btn-secondary">Volver a Informes</a>
+{% endblock %}

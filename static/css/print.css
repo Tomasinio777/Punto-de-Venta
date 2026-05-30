@@ -1,0 +1,44 @@
+/* static/css/print.css */
+@media print {
+    /* Ocultar todo por defecto */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Hacer visible solo el contenedor marcado como imprimible y todo su contenido */
+    .printable-area, .printable-area * {
+        visibility: visible;
+    }
+    
+    /* Posicionar el contenedor para que ocupe toda la página de impresión */
+    .printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Ocultar elementos de la interfaz que no queremos en el papel */
+    .header, .actions, .btn, #btn-agregar-producto, #select-productos, .acciones-finales, .form-inline {
+        display: none !important;
+    }
+    
+    /* Estilos para que el ticket o tabla impresos no tengan bordes innecesarios */
+    .ticket-receipt, .pedido-seccion {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 auto;
+    }
+
+    /* Estilos para que los inputs se vean como texto plano en la impresión */
+    .input-cantidad {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        -webkit-appearance: none;
+        -moz-appearance: textfield;
+        padding: 0;
+    }
+}

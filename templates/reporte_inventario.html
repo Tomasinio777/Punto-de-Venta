@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}Reporte de Inventario{% endblock %}
+
+{% block header %}
+    Reporte de Inventario
+{% endblock %}
+
+{% block content %}
+    <p>Esta es una lista de todos los productos y su stock actual.</p>
+    
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID del Producto</th>
+                <th>Código de Barras</th>
+                <th>Nombre del Producto</th>
+                <th>Stock Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.barcode or 'N/A' }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.stock }} unidades</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No hay productos en la base de datos.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <a href="{{ url_for('informes') }}" class="btn btn-secondary">Volver a Informes</a>
+{% endblock %}

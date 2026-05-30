@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+{% block title %}Corte de Caja - {{ fecha.strftime('%d/%m/%Y') }}{% endblock %}
+{% block header %}Corte de Caja{% endblock %}
+{% block content %}
+<style>
+    .ticket-receipt { max-width: 480px; margin: 20px auto; padding: 20px; border: 1px solid #ccc; font-family: 'Courier New', Courier, monospace; }
+    .ticket-header { text-align: center; margin-bottom: 20px; }
+    .ticket-header h3 { margin-bottom: 5px; }
+    .ticket-header p { margin: 0; font-size: 0.9em; }
+    
+    .ticket-body h4 { text-align: center; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 10px 0; margin: 20px 0; }
+    .product-list-item { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 1.1em; }
+    .product-name { text-align: left; flex-grow: 1; }
+    .product-qty { text-align: right; width: 60px; }
+    .product-subtotal { text-align: right; width: 100px; }
+    
+    .ticket-summary { margin-top: 20px; border-top: 2px solid #000; padding-top: 10px; }
+    .summary-item { display: flex; justify-content: space-between; font-size: 1.2em; padding: 8px 0; font-weight: bold; }
+    
+    .actions { text-align: center; margin-top: 30px; }
+</style>
+
+<div id="reporte-contenido" class="printable-area">
+    <div class="ticket-receipt">
+        <div class="ticket-header">
+            <h3>CORTE DE CAJA</h3>
+            <h4>Tu Super UMAEE</h4>
+            <p>Fecha del Reporte: {{ fecha.strftime('%d-%m-%Y %H:%M:%S') }}</p>
+        </div>
+
+        <div class="ticket-body">
+            <h4>PRODUCTOS VENDIDOS</h4>
+            <div class="product-list">
+                {% for producto in productos_vendidos %}
+                <div class="product-list-item">
+                    <span class="product-name">{{ producto.name }}</span>
+                    <span class="product-qty">{{ producto.total_quantity }} pz</span>
+                    <span class="product-subtotal">${{ "%.2f"|format(producto.subtotal) }}</span>
+                </div>
+                {% else %}
+                <p style="text-align: center;">No se vendieron productos en este periodo.</p>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="ticket-summary">
+            <div class="summary-item">
+                <span>Total de Artículos Vendidos:</span>
+                <strong>{{ total_articulos }} pz</strong>
+            </div>
+            <div class="summary-item">
+                <span>IMPORTE TOTAL DE VENTA:</span>
+                <strong>${{ "%.2f"|format(total_ventas) }}</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="actions">
+    <button id="btn-imprimir-corte" class="btn btn-purple">🖨️ Imprimir</button>
+    <button id="btn-email-corte" class="btn btn-blue-email">✉️ Enviar por Correo</button>
+    <br><br>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">← Volver al Menú Principal</a>
+</div>
+
+<script src="{{ url_for('static', filename='js/corte.js') }}"></script>
+{% endblock %}

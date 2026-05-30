@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}Menú de Informes{% endblock %}
+
+{% block header %}
+    Menú de Informes
+{% endblock %}
+
+{% block content %}
+<div class="main-menu">
+    <a href="{{ url_for('reporte_inventario') }}" class="menu-button size-large color-blue">
+        <img src="{{ url_for('static', filename='icons/inventory.png') }}" alt="Inventario" class="icon">
+        Inventario Actual
+    </a>
+    <a href="{{ url_for('historial_movimientos') }}" class="menu-button size-large color-teal">
+         <img src="{{ url_for('static', filename='icons/history.png') }}" alt="Historial" class="icon">
+        Historial de Movimientos
+    </a>
+    <a href="{{ url_for('reporte_ventas') }}" class="menu-button size-large color-dark-blue">
+        <img src="{{ url_for('static', filename='icons/sales-report.png') }}" alt="Reporte Ventas" class="icon">
+        Reporte de Ventas
+    </a>
+    <a href="{{ url_for('corte_caja') }}" class="menu-button size-large color-gray">
+        <img src="{{ url_for('static', filename='icons/caja.png') }}" alt="Venta del Día" class="icon">
+        Venta del Día (Corte)
+    </a>
+</div>
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{{ url_for('index') }}" class="btn btn-secondary" style="padding: 15px 30px; font-size: 1.2em;">← Volver al Menú Principal</a>
+</div>
+{% endblock %}

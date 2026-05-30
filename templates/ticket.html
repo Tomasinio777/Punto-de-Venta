@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block title %}Ticket de Venta #{{ sale.id }}{% endblock %}
+{% block header %}Ticket de Venta #{{ sale.id }}{% endblock %}
+{% block content %}
+<style>
+    .ticket-receipt {
+        max-width: 400px;
+        margin: 20px auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        font-family: 'Courier New', Courier, monospace;
+    }
+    .ticket-header { text-align: center; margin-bottom: 20px; }
+    .ticket-body ul { list-style: none; padding: 0; }
+    .ticket-body li { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .ticket-footer { text-align: right; margin-top: 20px; border-top: 1px dashed #000; padding-top: 10px; font-weight: bold; }
+    .actions { text-align: center; margin-top: 30px; }
+</style>
+
+<div class="ticket-receipt">
+    <div class="ticket-header">
+        <h3>TICKET DE VENTA</h3>
+        <p>Fecha: {{ sale.timestamp.strftime('%d-%m-%Y %H:%M:%S') }}</p>
+    </div>
+    <div class="ticket-body">
+        <ul>
+            {% for item in sale.items %}
+            <li>
+                <span>{{ item.product.name }}</span>
+                <span>${{ "%.2f"|format(item.price_at_sale) }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="ticket-footer">
+        <span>TOTAL:</span>
+        <span>${{ "%.2f"|format(sale.total_amount) }}</span>
+    </div>
+</div>
+
+<div class="actions">
+    <a href="{{ url_for('nueva_venta') }}" class="btn btn-primary">Nueva Venta</a>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Menú Principal</a>
+</div>
+{% endblock %}

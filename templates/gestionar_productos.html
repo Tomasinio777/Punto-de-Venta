@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}Modificar Productos{% endblock %}
+{% block header %}Modificar o Eliminar Productos{% endblock %}
+{% block content %}
+    <a href="{{ url_for('agregar_producto') }}" class="btn btn-primary">Agregar Otro Producto</a>
+    <hr>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Precio Costo</th>
+                <th>Precio Venta</th>
+                <th>Stock</th>
+                <th style="width: 200px;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>${{ "%.2f"|format(product.cost_price) }}</td>
+                <td>${{ "%.2f"|format(product.sell_price) }}</td>
+                <td>{{ product.stock }}</td>
+                <td>
+                    <a href="{{ url_for('editar_producto', id=product.id) }}" class="btn btn-primary" style="margin-right: 5px;">Editar</a>
+                    
+                    <form action="{{ url_for('eliminar_producto', id=product.id) }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('ADVERTENCIA:\n¿Estás seguro de que quieres eliminar el producto \'{{ product.name }}\'? Esta acción no se puede deshacer.')">
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No hay productos registrados. Agrega uno para empezar.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <a href="{{ url_for('productos') }}" class="btn btn-secondary">← Volver al Menú de Productos</a>
+{% endblock %}
